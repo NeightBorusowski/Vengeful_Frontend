@@ -1,64 +1,77 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta http-equiv="Pragma" content="no-cache" />
-  <meta http-equiv="Expires" content="0" />
-  <meta name="description" content="Vengeful Realms in-game screenshot showcase." />
-  <title>Vengeful Realms | Gallery</title>
-  <link rel="icon" type="image/png" href="../favicon.png?v=4" />
-  <link rel="stylesheet" href="style.css?v=5" />
-</head>
-<body>
-  <header class="gallery-header">
-    <div class="page-shell header-inner">
-      <a class="brand" href="../index.html" aria-label="Back to Vengeful Realms">
-        <span class="brand-mark"><img src="../assets/images/vengeful-logo-mark.png" alt="" /></span>
-        <span class="brand-copy"><span>Vengeful</span><strong>Realms</strong></span>
-      </a>
-      <a class="back-link" href="../index.html#gallery">Back to Website</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="gallery-showcase">
-      <div class="page-shell">
-        <div class="gallery-grid">
-          <button class="gallery-card large" type="button" data-full="images/scene-red-council.png">
-            <img src="images/scene-red-council.png" alt="Vengeful Realms screenshot" loading="lazy" />
-          </button>
-          <button class="gallery-card" type="button" data-full="images/scene-blue-watch.png">
-            <img src="images/scene-blue-watch.png" alt="Vengeful Realms screenshot" loading="lazy" />
-          </button>
-          <button class="gallery-card" type="button" data-full="images/scene-throne-guard.png">
-            <img src="images/scene-throne-guard.png" alt="Vengeful Realms screenshot" loading="lazy" />
-          </button>
-          <button class="gallery-card" type="button" data-full="images/scene-jarl-audience.png">
-            <img src="images/scene-jarl-audience.png" alt="Vengeful Realms screenshot" loading="lazy" />
-          </button>
-          <button class="gallery-card" type="button" data-full="images/scene-interrogation.png">
-            <img src="images/scene-interrogation.png" alt="Vengeful Realms screenshot" loading="lazy" />
-          </button>
-          <button class="gallery-card large" type="button" data-full="images/scene-custody.png">
-            <img src="images/scene-custody.png" alt="Vengeful Realms screenshot" loading="lazy" />
-          </button>
-        </div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Image library | Vengeful Realms</title>
+    <meta
+      name="description"
+      content="Community screenshots from Vengeful Realms."
+    />
+    <meta name="theme-color" content="#0b0d0f" />
+    <meta property="og:title" content="Image library | Vengeful Realms" />
+    <meta
+      property="og:description"
+      content="Community screenshots from Vengeful Realms."
+    />
+    <meta
+      property="og:image"
+      content="https://vengefulrealms.com/assets/images/dawnstar.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../favicon.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body data-page="gallery">
+    <a class="skip" href="#main">Skip to content</a>
+    <header><a href="../index.html">Vengeful Realms</a></header>
+    <main id="main" class="wrap archive">
+      <h1>Image library</h1>
+      <div class="shots">
+        <a href="images/scene-red-council.png"
+          ><img
+            src="images/scene-red-council.jpg"
+            alt="An armored envoy reads a letter before the council"
+            loading="lazy" /></a
+        ><a href="images/scene-blue-watch.png"
+          ><img
+            src="images/scene-blue-watch.jpg"
+            alt="Guards face off with shields raised"
+            loading="lazy" /></a
+        ><a href="images/scene-throne-guard.png"
+          ><img
+            src="images/scene-throne-guard.jpg"
+            alt="Guards standing beneath the banners of the hall"
+            loading="lazy" /></a
+        ><a href="images/scene-jarl-audience.png"
+          ><img
+            src="images/scene-jarl-audience.jpg"
+            alt="An audience beside the fire at the Jarl’s throne"
+            loading="lazy" /></a
+        ><a href="images/scene-interrogation.png"
+          ><img
+            src="images/scene-interrogation.jpg"
+            alt="Lightning arcs through a wooden room during questioning"
+            loading="lazy" /></a
+        ><a href="images/scene-custody.png"
+          ><img
+            src="images/scene-custody.jpg"
+            alt="A prisoner surrounded by guards on a mountain road"
+            loading="lazy"
+        /></a>
       </div>
-    </section>
-  </main>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <div class="lightbox-backdrop" data-close="true"></div>
-    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="Image viewer">
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">×</button>
-      <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
-      <div class="lightbox-media-wrap"><img id="lightboxImage" src="" alt="Vengeful Realms screenshot" /></div>
-      <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Next image">›</button>
-    </div>
-  </div>
-
-  <script src="script.js?v=5"></script>
-</body>
+    </main>
+    <dialog aria-label="Image viewer">
+      <img alt="" />
+      <div class="actions">
+        <button aria-label="Previous image">←</button
+        ><span aria-live="polite"></span
+        ><button aria-label="Next image">→</button
+        ><button aria-label="Close viewer">×</button>
+      </div>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
 </html>

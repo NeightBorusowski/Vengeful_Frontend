@@ -1,0 +1,28 @@
+﻿main.wrap {
+  max-width: 68ch;
+  padding: 64px 0;
+  font:
+    21px/1.75 Georgia,
+    serif;
+}
+h1,
+h2 {
+  margin: 22px 0;
+}
+h2 {
+  font-size: 36px;
+}
+.kicker {
+  color: var(--gold);
+  margin-top: 48px;
+}
+.by {
+  font-style: italic;
+}
+p {
+  max-width: none;
+  color: #dedbd5;
+}
+main {
+  overflow-wrap: anywhere;
+}
