@@ -1,14 +1,44 @@
-const cards = Array.from(document.querySelectorAll('.gallery-card'));
-const lightbox = document.getElementById('lightbox');
-const image = document.getElementById('lightboxImage');
-const closeButton = document.getElementById('lightboxClose');
-const prevButton = document.getElementById('lightboxPrev');
-const nextButton = document.getElementById('lightboxNext');
-let current = 0;
-function show(index){current=(index+cards.length)%cards.length;image.src=cards[current].dataset.full}
-function open(index){show(index);lightbox.classList.add('is-open');lightbox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function close(){lightbox.classList.remove('is-open');lightbox.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-cards.forEach((card,index)=>card.addEventListener('click',()=>open(index)));
-closeButton.addEventListener('click',close);prevButton.addEventListener('click',()=>show(current-1));nextButton.addEventListener('click',()=>show(current+1));
-lightbox.addEventListener('click',e=>{if(e.target.dataset.close==='true')close()});
-document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('is-open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)});
+﻿const viewer = document.querySelector("#viewer"),
+  picture = viewer.querySelector("img"),
+  shots = [...document.querySelectorAll(".shots a")];
+let index = 0;
+function show(i) {
+  index = (i + shots.length) % shots.length;
+  const shot = shots[index];
+  picture.src = shot.href;
+  picture.alt = shot.querySelector("img").alt;
+  viewer.querySelector("span").textContent =
+    index + 1 + " / " + shots.length + " · " + picture.alt;
+}
+shots.forEach(
+  (shot, i) =>
+    (shot.onclick = (e) => {
+      if (!viewer.showModal) return;
+      e.preventDefault();
+      show(i);
+      viewer.showModal();
+    }),
+);
+const [prev, next, exit] = viewer.querySelectorAll("button");
+prev.onclick = () => show(index - 1);
+next.onclick = () => show(index + 1);
+function dismiss() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    viewer.close();
+    return;
+  }
+  const fade = viewer.animate([{ opacity: 1 }, { opacity: 0 }], 150);
+  fade.onfinish = () => viewer.close();
+}
+exit.onclick = dismiss;
+viewer.oncancel = (event) => {
+  event.preventDefault();
+  dismiss();
+};
+viewer.onclick = (e) => {
+  if (e.target === viewer) dismiss();
+};
+viewer.onkeydown = (e) => {
+  if (e.key === "ArrowLeft") prev.click();
+  if (e.key === "ArrowRight") next.click();
+};
