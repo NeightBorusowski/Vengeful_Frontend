@@ -41,6 +41,15 @@
           fetchpriority="high"
           alt=""
         />
+        <video
+          class="back hero-loop"
+          src="assets/video/hero-background.mp4"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+        ></video>
         <div class="wrap">
           <div class="label status">Open Beta</div>
           <h1>Every legend<br />begins somewhere.</h1>
@@ -55,16 +64,16 @@
             ><a
               class="trailer"
               href="https://www.youtube.com/watch?v=xEo5Vp6os1k&amp;t=2s"
-              ><span aria-hidden="true">▶</span> Watch the Trailer</a
+              ><span aria-hidden="true">▶</span> Watch Full Trailer</a
             >
           </div>
         </div>
         <div class="base wrap">
-          <a href="#discover" class="label scroll">Scroll to discover</a>
           <div class="controls">
-            <span class="place" aria-live="polite">Dawnstar</span
-            ><button aria-label="Previous location">‹</button
-            ><button aria-label="Next location">›</button>
+            <span class="place" aria-live="polite">Dawnstar</span>
+            <button class="motion" aria-label="Play background video"></button>
+            <button data-step="-1" aria-label="Previous location">‹</button>
+            <button data-step="1" aria-label="Next location">›</button>
           </div>
         </div>
       </section>

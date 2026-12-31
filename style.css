@@ -229,6 +229,38 @@ header .btn {
   align-items: center;
   padding: 90px 0 145px;
 }
+.hero-loop {
+  opacity: 0;
+  transition: opacity 0.45s;
+  pointer-events: none;
+}
+.hero-loop.visible {
+  opacity: 1;
+}
+.motion:before {
+  content: "";
+  border: solid transparent;
+  border-width: 7px 0 7px 11px;
+  border-left-color: currentColor;
+  margin: 3px 0 0 3px;
+}
+.motion.playing:before {
+  width: 5px;
+  height: 14px;
+  border: solid currentColor;
+  border-width: 0 3px;
+  margin-left: 0;
+}
+@media (max-width: 420px) {
+  .controls .place {
+    margin-right: 0;
+    gap: 0;
+    letter-spacing: 0.09em;
+  }
+  .place:before {
+    display: none;
+  }
+}
 .hero h1 {
   font-size: clamp(68px, 6.65vw, 129px);
   line-height: 1.01;
@@ -298,25 +330,7 @@ dialog button:hover {
   bottom: 38px;
   left: 0;
   right: 0;
-  justify-content: space-between;
-}
-.scroll {
-  color: #ddd;
-  font-size: 10px;
-  gap: 18px;
-  letter-spacing: 0.22em;
-}
-.scroll:before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  transform: rotate(45deg);
-  border: solid var(--gold);
-  border-width: 0 1px 1px 0;
-  box-shadow:
-    4px 4px 0 -1px #111722,
-    5px 5px var(--gold);
-  margin-top: -8px;
+  justify-content: flex-end;
 }
 .controls {
   gap: 12px;
@@ -801,10 +815,6 @@ dialog .actions {
   }
   .base {
     bottom: 24px;
-  }
-  .scroll {
-    font-size: 0;
-    padding: 14px;
   }
   .controls {
     gap: 9px;

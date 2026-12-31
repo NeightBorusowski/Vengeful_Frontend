@@ -111,7 +111,7 @@
   paths.forEach((path) => (path.onclick = () => select(paths, path)));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function changeScene(section, town) {
-    const img = document.querySelector(section + " .back");
+    const img = document.querySelector(section + " img.back");
     img.src = town.dataset.src;
     if (!reduced.matches)
       img.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 500 });
@@ -125,16 +125,71 @@
         document.querySelector(".world p").textContent = town.dataset.hold;
       }),
   );
-  let current = 0;
-  document.querySelectorAll(".controls button").forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        current = (current + (i ? 1 : -1) + towns.length) % towns.length;
+  const loop = document.querySelector(".hero-loop");
+  if (loop) {
+    const motion = document.querySelector(".motion");
+    const place = document.querySelector(".place");
+    const trailer = document.querySelector("#officialTrailer");
+    let current = 0;
+    let enabled = !reduced.matches;
+    let inView = !("IntersectionObserver" in window);
+
+    function updateControl() {
+      const playing = !loop.paused;
+      motion.classList.toggle("playing", playing);
+      const label = playing ? "Pause background video" : "Play background video";
+      motion.setAttribute("aria-label", label);
+      motion.title = label;
+    }
+
+    function syncPlayback() {
+      if (!enabled || !inView || document.hidden || trailer.open) {
+        loop.pause();
+        return;
+      }
+      loop.play().catch((error) => {
+        if (error.name === "AbortError") return;
+        // Keep the still image and let visitors retry after blocked autoplay.
+        enabled = false;
+        updateControl();
+      });
+    }
+
+    loop.onplaying = () => {
+      loop.classList.add("visible");
+      place.textContent = "Skyrim";
+      updateControl();
+    };
+    loop.onpause = updateControl;
+    motion.onclick = () => {
+      enabled = loop.paused;
+      syncPlayback();
+    };
+    for (const button of document.querySelectorAll(".controls [data-step]")) {
+      button.onclick = () => {
+        enabled = false;
+        syncPlayback();
+        loop.classList.remove("visible");
+        current = (current + Number(button.dataset.step) + towns.length) % towns.length;
         changeScene(".hero", towns[current]);
-        document.querySelector(".place").textContent =
-          towns[current].textContent;
-      }),
-  );
+        place.textContent = towns[current].textContent.trim();
+      };
+    }
+    reduced.addEventListener("change", () => {
+      if (reduced.matches) {
+        enabled = false;
+        syncPlayback();
+      }
+    });
+    document.addEventListener("visibilitychange", syncPlayback);
+    trailer.addEventListener("close", syncPlayback);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncPlayback();
+      }).observe(loop);
+    } else syncPlayback();
+  }
 
   if (document.querySelector("#officialTrailer")) {
     const dialog = document.querySelector("dialog"),
@@ -144,6 +199,7 @@
         if (!dialog.showModal) return;
         e.preventDefault();
         dialog.showModal();
+        loop?.pause();
         video.play().catch(() => {
           /* Native controls and YouTube remain available. */
         });
