@@ -8,7 +8,7 @@
       name="description"
       content="Follow development from open beta through the GM kit, staff tools, professions and the economy."
     />
-    <meta name="theme-color" content="#12110e" />
+    <meta name="theme-color" content="#0d1012" />
     <meta property="og:title" content="Roadmap | Vengeful Realms" />
     <meta
       property="og:description"
@@ -21,14 +21,44 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://vengefulrealms.com/roadmap/" />
     <link rel="icon" href="../favicon.png" />
+    <link
+      rel="preload"
+      href="../assets/fonts/cinzel-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="../style.css" />
     <script defer src="../script.js"></script>
   </head>
   <body data-page="roadmap" id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="../index.html">Vengeful Realms</a
-      ><a href="../get-started/index.html">Get Started</a>
+      <a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/" aria-current="page">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      <a class="seal" href="../get-started/">Get Started</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/" aria-current="page">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      </details>
     </header>
     <main id="main">
       <section class="wrap timeline">
@@ -45,8 +75,66 @@
           </p>
           <p>Full release date to be determined.</p>
         </div>
-        <ol id="milestones"></ol>
+        <ol id="milestones">
+          <li>
+            <small>Completed</small>
+            <h2>Open beta</h2>
+            <p>
+              The server is open for play and the core player community is
+              established.
+            </p>
+          </li>
+          <li>
+            <small>Completed · December 2026</small>
+            <h2>GM kit overhaul</h2>
+            <p>
+              Ready for players. Game Masters can create and manage
+              sophisticated encounters, customize loot with d20 rolls and build
+              boss fights.
+            </p>
+          </li>
+          <li>
+            <small>In development · January 2027</small>
+            <h2>Staff menu and professions</h2>
+            <p>
+              Work includes controllable NPCs for staff, profession fixes and a
+              full rebalancing of professions and the economy.
+            </p>
+          </li>
+          <li>
+            <small>Planned · Q1 and later</small>
+            <h2>Community priorities</h2>
+            <p>
+              Vote in Discord polls to help choose what comes next. The scope
+              and timing of future work are still to be determined.
+            </p>
+          </li>
+        </ol>
       </section>
     </main>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <div><a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a><strong>Vengeful Realms</strong></div>
+          <div><strong>The chronicle</strong>
+            <a href="../gameplay/">Gameplay</a>
+            <a href="../world/">The World</a>
+            <a href="../races/">Lore Library</a>
+            <a href="../roadmap/" aria-current="page">Roadmap</a></div>
+          <div><strong>Player guide</strong>
+            <a href="../get-started/">Get Started</a>
+            <a href="../resources/">Player Resources</a>
+            <a href="https://mrvexer.github.io/PlayerRules/">Player rules</a>
+            <a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div>
+          <div><strong>Community</strong>
+            <a href="../community/">Community</a>
+            <a href="../gallery/">Gallery</a>
+            <a href="https://discord.gg/d9Ntg77WRs">Discord</a>
+            <a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div>
+        </div>
+        <a href="../community/#partners">Official partner · ExitLag · Code VENGEFUL</a>
+        <p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

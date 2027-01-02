@@ -8,7 +8,7 @@
       name="description"
       content="Explore six holds of Skyrim through scenes from Vengeful Realms."
     />
-    <meta name="theme-color" content="#12110e" />
+    <meta name="theme-color" content="#0d1012" />
     <meta property="og:title" content="The World | Vengeful Realms" />
     <meta
       property="og:description"
@@ -21,54 +21,101 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://vengefulrealms.com/world/" />
     <link rel="icon" href="../favicon.png" />
+    <link
+      rel="preload"
+      href="../assets/fonts/cinzel-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="../style.css" />
     <script defer src="../script.js"></script>
   </head>
   <body data-page="world" id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="../index.html">Vengeful Realms</a
-      ><a href="../get-started/index.html">Get Started</a>
+      <a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/" aria-current="page">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      <a class="seal" href="../get-started/">Get Started</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/" aria-current="page">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      </details>
     </header>
     <main id="main">
       <section class="atlas">
-        <img
-          src="../assets/optimized/solitude-1600-587c6d90857a.webp"
-          class="env"
-          alt=""
-        />
+        <div class="landscape">
+          <img
+            width="1600"
+            height="900"
+            sizes="100vw"
+            srcset="
+              ../assets/optimized/dawnstar-1200-7186269f7fb7.webp 1200w,
+              ../assets/optimized/dawnstar-1600-e913b4d2e1bd.webp 1600w,
+              ../assets/optimized/dawnstar-480-31e283e39754.webp   480w,
+              ../assets/optimized/dawnstar-800-b4aed6e2bdd6.webp   800w
+            "
+            src="../assets/optimized/dawnstar-1600-e913b4d2e1bd.webp"
+            class="env"
+            alt=""
+          />
+        </div>
         <div class="wrap">
-          <div>
+          <div class="selector">
             <h1>The World</h1>
             <div class="locations">
               <a
                 href="#solitude"
+                data-srcset="../assets/optimized/solitude-1200-b5ecad9aae86.webp 1200w, ../assets/optimized/solitude-1600-587c6d90857a.webp 1600w, ../assets/optimized/solitude-480-83626d35f769.webp 480w, ../assets/optimized/solitude-800-ac1a90314b51.webp 800w"
                 data-image="../assets/optimized/solitude-1600-587c6d90857a.webp"
-                ><b>I</b>Solitude</a
+                >Solitude</a
               ><a
                 href="#whiterun"
+                data-srcset="../assets/optimized/whiterun-1200-b6b78d5e521d.webp 1200w, ../assets/optimized/whiterun-1600-dae2da0cde6e.webp 1600w, ../assets/optimized/whiterun-480-3379f7922c9b.webp 480w, ../assets/optimized/whiterun-800-720e25b9b6f1.webp 800w"
                 data-image="../assets/optimized/whiterun-1600-dae2da0cde6e.webp"
-                ><b>II</b>Whiterun</a
+                >Whiterun</a
               ><a
                 href="#markarth"
+                data-srcset="../assets/optimized/markath-1200-bfe40403be49.webp 1200w, ../assets/optimized/markath-1600-ed4f0f48f4e2.webp 1600w, ../assets/optimized/markath-480-82a105a36700.webp 480w, ../assets/optimized/markath-800-b2f15bfb85d5.webp 800w"
                 data-image="../assets/optimized/markath-1600-ed4f0f48f4e2.webp"
-                ><b>III</b>Markarth</a
+                >Markarth</a
               ><a
                 href="#dawnstar"
+                data-srcset="../assets/optimized/dawnstar-1200-7186269f7fb7.webp 1200w, ../assets/optimized/dawnstar-1600-e913b4d2e1bd.webp 1600w, ../assets/optimized/dawnstar-480-31e283e39754.webp 480w, ../assets/optimized/dawnstar-800-b4aed6e2bdd6.webp 800w"
                 data-image="../assets/optimized/dawnstar-1600-e913b4d2e1bd.webp"
-                ><b>IV</b>Dawnstar</a
+                >Dawnstar</a
               ><a
                 href="#morthal"
+                data-srcset="../assets/optimized/morthal-1200-369d0566d793.webp 1200w, ../assets/optimized/morthal-1600-df9d37b7f149.webp 1600w, ../assets/optimized/morthal-480-94682871ab5a.webp 480w, ../assets/optimized/morthal-800-3cc0d12010ab.webp 800w"
                 data-image="../assets/optimized/morthal-1600-df9d37b7f149.webp"
-                ><b>V</b>Morthal</a
+                >Morthal</a
               ><a
                 href="#winterhold"
+                data-srcset="../assets/optimized/winterhold-1200-d29bcf0b5875.webp 1200w, ../assets/optimized/winterhold-1600-a5e997e7bc94.webp 1600w, ../assets/optimized/winterhold-480-9420a4b37da1.webp 480w, ../assets/optimized/winterhold-800-6894b12b0da5.webp 800w"
                 data-image="../assets/optimized/winterhold-1600-a5e997e7bc94.webp"
-                ><b>VI</b>Winterhold</a
+                >Winterhold</a
               >
             </div>
           </div>
-          <div aria-live="polite">
+          <div class="notes" aria-live="polite">
             <article id="solitude">
               <small>Haafingar</small>
               <h2>Solitude</h2>
@@ -81,7 +128,7 @@
                 trust to open the letter?
               </blockquote>
             </article>
-            <article id="whiterun" hidden>
+            <article id="whiterun">
               <small>Whiterun Hold</small>
               <h2>Whiterun</h2>
               <p>
@@ -92,7 +139,7 @@
                 Two buyers arrive for the same harvest. Whose word do you trust?
               </blockquote>
             </article>
-            <article id="markarth" hidden>
+            <article id="markarth">
               <small>The Reach</small>
               <h2>Markarth</h2>
               <p>
@@ -104,7 +151,7 @@
                 about it first?
               </blockquote>
             </article>
-            <article id="dawnstar" hidden>
+            <article id="dawnstar">
               <small>The Pale</small>
               <h2>Dawnstar</h2>
               <p>
@@ -115,7 +162,7 @@
                 A ship is overdue. What did you risk on its cargo?
               </blockquote>
             </article>
-            <article id="morthal" hidden>
+            <article id="morthal">
               <small>Hjaalmarch</small>
               <h2>Morthal</h2>
               <p>
@@ -126,7 +173,7 @@
                 A stranger asks for a guide. Why won’t they wait for morning?
               </blockquote>
             </article>
-            <article id="winterhold" hidden>
+            <article id="winterhold">
               <small>Winterhold</small>
               <h2>Winterhold</h2>
               <p>
@@ -137,10 +184,34 @@
                 An old family record turns up at the College. Who wants it back?
               </blockquote>
             </article>
-            <a class="ink" href="../gallery/index.html">View the gallery →</a>
+            <a class="ink" href="../gallery/">View the gallery →</a>
           </div>
         </div>
       </section>
     </main>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <div><a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a><strong>Vengeful Realms</strong></div>
+          <div><strong>The chronicle</strong>
+            <a href="../gameplay/">Gameplay</a>
+            <a href="../world/" aria-current="page">The World</a>
+            <a href="../races/">Lore Library</a>
+            <a href="../roadmap/">Roadmap</a></div>
+          <div><strong>Player guide</strong>
+            <a href="../get-started/">Get Started</a>
+            <a href="../resources/">Player Resources</a>
+            <a href="https://mrvexer.github.io/PlayerRules/">Player rules</a>
+            <a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div>
+          <div><strong>Community</strong>
+            <a href="../community/">Community</a>
+            <a href="../gallery/">Gallery</a>
+            <a href="https://discord.gg/d9Ntg77WRs">Discord</a>
+            <a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div>
+        </div>
+        <a href="../community/#partners">Official partner · ExitLag · Code VENGEFUL</a>
+        <p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

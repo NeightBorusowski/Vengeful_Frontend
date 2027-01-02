@@ -8,7 +8,7 @@
       name="description"
       content="Find the rules, Windows launcher, lore, setup instructions and support."
     />
-    <meta name="theme-color" content="#12110e" />
+    <meta name="theme-color" content="#0d1012" />
     <meta property="og:title" content="Player Resources | Vengeful Realms" />
     <meta
       property="og:description"
@@ -21,14 +21,44 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://vengefulrealms.com/resources/" />
     <link rel="icon" href="../favicon.png" />
+    <link
+      rel="preload"
+      href="../assets/fonts/cinzel-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="../style.css" />
     <script defer src="../script.js"></script>
   </head>
   <body data-page="resources" id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="../index.html">Vengeful Realms</a
-      ><a href="../get-started/index.html">Get Started</a>
+      <a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/" aria-current="page">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      <a class="seal" href="../get-started/">Get Started</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/" aria-current="page">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      </details>
     </header>
     <main id="main">
       <section class="wrap hub">
@@ -39,20 +69,21 @@
           ><a
             href="https://api.vengefulrealms.com/api/launcher/download?source=website"
             >Windows launcher ↗</a
-          ><a href="../get-started/index.html">Setup checklist →</a
-          ><a href="../races/index.html">Lore library →</a
-          ><a href="../gameplay/index.html">Gameplay guide →</a
-          ><a href="https://discord.gg/d9Ntg77WRs">Discord support ↗</a>
+          ><a href="../get-started/">Setup checklist →</a
+          ><a href="../races/">Lore library →</a
+          ><a href="../gameplay/">Gameplay guide →</a>
         </aside>
-        <div class="paper">
-          <h2>Player guide</h2>
-          <label for="search">Search questions and answers</label
-          ><input
-            type="search"
-            id="search"
-            placeholder="Try “mods” or “rules”"
-          />
-          <div role="status"></div>
+        <div class="questions">
+          <h2>Common questions</h2>
+          <div hidden>
+            <label for="search">Search questions and answers</label
+            ><input
+              type="search"
+              id="search"
+              placeholder="Try “mods” or “rules”"
+            />
+            <div role="status"></div>
+          </div>
           <details open>
             <summary>Where can I find the player rules?</summary>
             <p>
@@ -93,19 +124,43 @@
             <summary>How do I choose a name?</summary>
             <p>
               Find naming traditions and cultural background in the
-              <a href="../races/index.html">ten race volumes</a>. Switch between
-              the reading edition and the animated book.
+              <a href="../races/">ten race volumes</a>. Open a book and use
+              Previous or Next to turn its pages.
             </p>
           </details>
           <details>
             <summary>Where are the latest updates?</summary>
             <p>
-              See <a href="../roadmap/index.html">development milestones</a> and
-              check Discord for patch notes, Story Team announcements and polls.
+              See <a href="../roadmap/">development milestones</a> and check
+              Discord for patch notes, Story Team announcements and polls.
             </p>
           </details>
         </div>
       </section>
     </main>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <div><a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a><strong>Vengeful Realms</strong></div>
+          <div><strong>The chronicle</strong>
+            <a href="../gameplay/">Gameplay</a>
+            <a href="../world/">The World</a>
+            <a href="../races/">Lore Library</a>
+            <a href="../roadmap/">Roadmap</a></div>
+          <div><strong>Player guide</strong>
+            <a href="../get-started/">Get Started</a>
+            <a href="../resources/" aria-current="page">Player Resources</a>
+            <a href="https://mrvexer.github.io/PlayerRules/">Player rules</a>
+            <a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div>
+          <div><strong>Community</strong>
+            <a href="../community/">Community</a>
+            <a href="../gallery/">Gallery</a>
+            <a href="https://discord.gg/d9Ntg77WRs">Discord</a>
+            <a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div>
+        </div>
+        <a href="../community/#partners">Official partner · ExitLag · Code VENGEFUL</a>
+        <p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

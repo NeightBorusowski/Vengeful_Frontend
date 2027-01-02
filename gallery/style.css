@@ -12,11 +12,16 @@
   overflow: hidden;
   aspect-ratio: 16/10;
 }
-.shots a:first-child,
-.shots a:last-child {
+.shots:first-of-type a:first-child,
+.shots:last-of-type a:last-child {
   grid-row: span 2;
   grid-column: span 2;
   aspect-ratio: auto;
+}
+@media (min-width: 761px) {
+  .shots:last-of-type a:last-child {
+    grid-area: 2 / 2 / 4 / 4;
+  }
 }
 .shots img {
   position: absolute;
@@ -24,50 +29,86 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.65s;
-}
-.shots a:hover img {
-  transform: scale(1.05);
 }
 .shots span {
   position: absolute;
   inset: auto 0 0;
-  padding: 34px 18px 14px;
-  color: ivory;
-  background: linear-gradient(transparent, #100c08ea);
-  font: var(--sub);
+  padding: 32px 16px 12px;
+  color: var(--white);
+  background: linear-gradient(transparent, #0b1015ef 24px);
+  font:
+    19px/1.25 "Barlow Condensed",
+    sans-serif;
 }
 #viewer {
   width: 100vw;
   max-width: 100vw;
   height: 100dvh;
   max-height: 100dvh;
-  background: #100d09;
+  background: var(--iron);
 }
-#viewer img {
+
+#viewer[open] {
+  display: flex;
+  flex-direction: column;
+  border: none;
+}
+.frame {
+  flex: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.frame img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: calc(100% - 84px);
+  height: 100%;
   object-fit: contain;
+  background: var(--iron);
 }
 #viewer .bar {
-  height: 84px;
   font-size: 16px;
   line-height: 1.25;
+}
+#viewer .bar span {
+  flex: 1;
+  text-align: center;
 }
 @media (max-width: 760px) {
   .shots {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
-  .shots a:first-child,
-  .shots a:last-child {
+  .shots:first-of-type a:first-child,
+  .shots:last-of-type a:last-child {
+    grid-row: auto;
     aspect-ratio: 16/10;
   }
+  .shots:first-of-type a:last-child,
+  .shots:last-of-type a:first-child {
+    grid-column: span 2;
+  }
   .shots span {
-    font-size: 17px;
-    padding: 14px 8px 6px;
+    font-size: 14px;
+    padding: 24px 8px 6px;
   }
   #viewer .bar {
-    font-size: 13px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .shots:first-of-type a {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 760px) {
+  #viewer .bar span {
+    order: -1;
+    flex-basis: 100%;
   }
 }

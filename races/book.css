@@ -1,0 +1,245 @@
+@font-face {
+  font-family: Spectral;
+  src: url(../assets/fonts/spectral-latin-400-normal.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Almendra;
+  src: url(../assets/fonts/almendra-latin-400-normal.woff2);
+  font-display: swap;
+}
+.book main {
+  background:
+    linear-gradient(#080b0dd9, #100e0bbf),
+    url(../assets/optimized/hall.webp) center/cover;
+}
+.book-links,
+.turns {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+  gap: 8px;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.book-links a,
+.turns button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.book-links a {
+  color: var(--white);
+}
+.book-links a:hover {
+  text-decoration: underline;
+}
+.book article {
+  overflow-wrap: anywhere;
+  font:
+    clamp(18px, 1.36vw, 21px)/1.62 Spectral,
+    serif;
+}
+.book article h2 {
+  font:
+    clamp(30px, 3vw, 48px)/1.15 Spectral,
+    serif;
+}
+.book article p {
+  color: inherit;
+}
+.kicker,
+.by,
+.paper small {
+  color: var(--oxblood);
+  font: var(--cap);
+  letter-spacing: 0.1em;
+}
+.race-facts {
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+  margin: 16px 0;
+}
+.race-facts p {
+  margin: 0;
+}
+.drop:first-letter {
+  font:
+    2.8em/0.95 Almendra,
+    Spectral,
+    serif;
+  color: var(--oxblood);
+  float: left;
+  margin-right: 4px;
+}
+.book .paper {
+  background: none;
+}
+
+.book .spread {
+  display: block;
+  padding: 0;
+  max-width: 1160px;
+}
+.book article {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  max-width: none;
+  height: max(360px, calc(100svh - var(--header) - 120px));
+  perspective: 1800px;
+  background: #302420;
+  border: 6px solid #4d3329;
+  box-shadow:
+    0 4px 0 var(--metal),
+    0 12px 32px #0005;
+}
+.book .page-text {
+  background: var(--stone);
+  padding: clamp(24px, 3vw, 48px);
+  overflow: auto;
+  margin: 0;
+  box-shadow: inset 0 0 20px #745a3933;
+}
+.book .titlepage {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-right: 1px solid var(--line);
+}
+.book .page-text:focus-visible {
+  outline-color: var(--oxblood);
+  outline-offset: -5px;
+}
+.leaf {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  z-index: 1;
+  backface-visibility: hidden;
+}
+.forward {
+  left: auto;
+  transform-origin: left;
+}
+.backward {
+  transform-origin: right;
+}
+.turns {
+  max-width: 480px;
+  margin: 8px auto 0;
+  padding-inline: 16px;
+}
+.turns button {
+  color: var(--metal);
+}
+.turns [aria-disabled="true"] {
+  color: var(--muted);
+  opacity: 0.65;
+  cursor: default;
+}
+@media (max-width: 959px) {
+  .book article {
+    grid-template-columns: 1fr;
+  }
+  .leaf {
+    width: 100%;
+  }
+  .book .spread {
+    width: 96%;
+  }
+  .book .page-text {
+    padding: 20px;
+  }
+}
+.book .titlepage {
+  color: var(--white);
+  background: var(--oxblood);
+  outline: 1px solid var(--metal);
+  outline-offset: -14px;
+}
+.book .titlepage:before {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 24px;
+  background: url(../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp)
+    center / contain no-repeat;
+}
+.book .titlepage :is(.kicker, .by) {
+  color: var(--white);
+  font-size: 16px;
+}
+.book .titlepage h1 {
+  margin: 16px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--metal);
+}
+.book .titlepage:focus-visible {
+  outline: 3px solid var(--white);
+}
+@media (max-height: 540px) {
+  .book .titlepage:before {
+    height: 60px;
+    margin-bottom: 8px;
+  }
+}
+
+.book .titlepage {
+  background: #462328;
+}
+.book .titlepage h1 {
+  font-size: clamp(38px, 10vw, 64px);
+}
+.book article:not(.ready) {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.book article:not(.ready) .page-text {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+.book .page-text {
+  scrollbar-color: #77664c var(--stone);
+  scrollbar-width: thin;
+}
+.book .page-text:last-child:nth-child(odd):not(.leaf) {
+  grid-column: 1/-1;
+  width: min(100%, 620px);
+  justify-self: center;
+}
+@media (max-width: 480px) {
+  .book-links {
+    font-size: 17px;
+  }
+}
+
+.book .titlepage {
+  background: linear-gradient(90deg, #211318, #47262b 5%, #402025 95%, #2b181b);
+}
+.book .page-text:not(.titlepage) {
+  line-height: 1.52;
+}
+.book .page-text p {
+  margin-block: 0.8em;
+}
+.book .race-facts p {
+  margin: 0;
+}
+.book .turns button {
+  font-weight: 500;
+}
+.book .turns button[aria-disabled="true"] {
+  opacity: 1;
+  color: #9ba6ae;
+}
+.book .turns button[aria-disabled="false"]:hover {
+  color: var(--white);
+}
+@media (min-width: 960px) {
+  .book .page-text:nth-child(even) {
+    background: linear-gradient(90deg, #624d372b, transparent 6%), var(--stone);
+  }
+}

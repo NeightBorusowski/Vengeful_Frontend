@@ -1,121 +1,133 @@
-﻿const page = document.body.dataset.page;
-const base = page ? "../" : "";
-const pages = [
-  ["", "Home"],
-  ["gameplay", "Gameplay"],
-  ["world", "The World"],
-  ["races", "Lore Library"],
-  ["roadmap", "Roadmap"],
-  ["gallery", "Gallery"],
-  ["resources", "Player Resources"],
-  ["community", "Community"],
-  ["get-started", "Getting Started"],
-];
+const page = document.body.dataset.page;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const header = document.querySelector("header");
-const menuLink = ([slug, title]) =>
-  `<a href="${base}${slug ? slug + "/" : ""}index.html" ${page === slug ? 'aria-current="page"' : ""}>${title}</a>`;
-const brand = `<a class="brand" href="${base}index.html"><img src="${base}assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" alt="Vengeful Realms home"></a>`;
-header.innerHTML =
-  brand +
-  `<button id="menu" aria-controls="nav" aria-expanded="false">Menu</button><nav id="nav" aria-label="Main">${pages.slice(0, -1).map(menuLink).join("")}</nav><a class="seal" href="${base}get-started/index.html" ${page === "get-started" ? 'aria-current="page"' : ""}>Get Started</a>`;
-document.body.insertAdjacentHTML(
-  "beforeend",
-  `<footer><div class="wrap"><div class="columns"><div>${brand}<strong>Vengeful Realms</strong></div><div><strong>The chronicle</strong>${pages.slice(1, 5).map(menuLink).join("")}</div><div><strong>Player guide</strong>${menuLink(pages[8])}${menuLink(pages[6])}<a href="https://mrvexer.github.io/PlayerRules/">Player rules</a><a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div><div><strong>Community</strong>${menuLink(pages[7])}${menuLink(pages[5])}<a href="https://discord.gg/d9Ntg77WRs">Discord</a><a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div></div><a href="${base}community/index.html#partners">Official partner · ExitLag · Code VENGEFUL</a><p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p></div></footer>`,
-);
 const menu = document.querySelector("#menu");
-function setMenu(open) {
-  header.classList.toggle("expanded", open);
-  menu.setAttribute("aria-expanded", open);
-  menu.textContent = open ? "Close" : "Menu";
+const toggle = menu.querySelector("summary");
+const timing = (token) =>
+  parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue("--" + token),
+  );
+
+function plainClick(e) {
+  return !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.button;
 }
-menu.onclick = () => setMenu(!header.classList.contains("expanded"));
+
+// Finish pending dismissals immediately when the motion preference changes.
+function dismiss(element, token, close) {
+  if (element.dataset.closing) return;
+  if (reduced.matches || !element.animate) return close();
+  element.dataset.closing = "true";
+  const fade = element.animate([{ opacity: 1 }, { opacity: 0 }], {
+    duration: timing(token),
+    easing: "ease-in",
+  });
+  fade.finished.then(() => {
+    delete element.dataset.closing;
+    close();
+  });
+}
+reduced.addEventListener("change", () => {
+  if (reduced.matches)
+    for (const effect of document.getAnimations()) {
+      if (
+        effect.playState === "running" &&
+        effect.effect.getTiming().iterations !== Infinity
+      )
+        effect.finish();
+    }
+});
+function closeMenu() {
+  if (menu.open)
+    dismiss(menu.querySelector("nav"), "menu-exit", () => (menu.open = false));
+}
+toggle.onclick = (e) => {
+  if (menu.open) {
+    e.preventDefault();
+    closeMenu();
+  }
+};
 document.addEventListener("click", (e) => {
-  if (e.target !== menu) setMenu(false);
+  if (!toggle.contains(e.target)) closeMenu();
 });
 document.addEventListener("focusin", (e) => {
-  if (!header.contains(e.target)) setMenu(false);
+  if (!menu.contains(e.target)) closeMenu();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && header.classList.contains("expanded")) {
-    setMenu(false);
-    menu.focus();
+  if (e.key === "Escape" && menu.open) {
+    toggle.focus();
+    closeMenu();
   }
 });
+matchMedia("(max-width:1220px)").addEventListener(
+  "change",
+  () => (menu.open = false),
+);
+
+function setupDialog(dialog, pause = () => {}) {
+  let trigger;
+  function close() {
+    pause();
+    dismiss(dialog, "dialog-exit", () => {
+      dialog.close();
+      trigger.focus({ preventScroll: true });
+    });
+  }
+  dialog.oncancel = (e) => {
+    e.preventDefault();
+    close();
+  };
+  dialog.onclick = (e) => {
+    if (e.target === dialog || e.target.closest("[data-close]")) close();
+  };
+  return (e) => {
+    if (!plainClick(e) || !dialog.showModal) return false;
+    e.preventDefault();
+    trigger = e.currentTarget;
+    dialog.showModal();
+    return true;
+  };
+}
 const trailer = document.querySelector("#trailer");
 if (trailer) {
   const video = trailer.querySelector("video");
+  const openTrailer = setupDialog(trailer, () => video.pause());
   document.querySelector(".trailer").onclick = (e) => {
-    if (!trailer.showModal) return;
-    e.preventDefault();
-    trailer.showModal();
+    if (!openTrailer(e)) return;
+    document.querySelector(".hero video")?.pause();
+    if (!video.src) video.src = video.dataset.src;
     video.play().catch(() => {
-      /* Playback controls remain available. */
+      /* The native controls and YouTube link remain available. */
     });
   };
-  trailer.onclick = (e) => {
-    if (e.target === trailer || e.target.closest("[data-close]"))
-      trailer.close();
-  };
-  trailer.onclose = () => video.pause();
 }
+
 if (!page) {
   const redirects = new Map([
-    ["features", "gameplay"],
-    ["launcher", "get-started"],
-    ["gallery", "gallery"],
-    ["races", "races"],
-    ["roadmap", "roadmap"],
-    ["partners", "community"],
+    ["features", "gameplay/"],
+    ["launcher", "get-started/"],
+    ["gallery", "gallery/"],
+    ["races", "races/"],
+    ["roadmap", "roadmap/"],
+    ["partners", "community/#partners"],
   ]);
   function route() {
-    const key = location.hash.slice(1);
-    if (redirects.has(key))
-      location.replace(
-        redirects.get(key) +
-          "/index.html" +
-          (key === "partners" ? "#partners" : ""),
-      );
+    const destination = redirects.get(location.hash.slice(1));
+    if (destination) location.replace(destination);
   }
   route();
   window.addEventListener("hashchange", route);
-  const entry = document.querySelector("#entrance");
-  function finish() {
-    document.body.classList.remove("opening");
-    entry.hidden = true;
-  }
-  let first = !location.hash && !reduced.matches;
-  try {
-    first = first && !sessionStorage.getItem("chronicle-seen");
-    sessionStorage.setItem("chronicle-seen", "yes");
-  } catch {
-    first = false;
-  }
-  if (first) {
-    entry.hidden = false;
-    document.body.classList.add("opening");
-    entry.querySelector("button").onclick = finish;
-    window.addEventListener("keydown", finish, { once: true });
-    window.addEventListener("scroll", finish, { once: true });
-    setTimeout(finish, 2200);
-  }
-  const loop = document.querySelector(".hero video"),
-    motion = document.querySelector("#motion");
+  const loop = document.querySelector(".hero video");
+  const motion = document.querySelector("#motion");
   let enabled = !reduced.matches,
     inView = true;
   function control() {
-    const name = loop.paused
-      ? "Play background video"
-      : "Pause background video";
-    motion.setAttribute("aria-label", name);
-    motion.title = name;
     motion.textContent = loop.paused ? "▶" : "Ⅱ";
+    motion.title = (loop.paused ? "Play" : "Pause") + " background video";
+    motion.setAttribute("aria-label", motion.title);
   }
   function sync() {
-    if (!enabled || !inView || document.hidden || trailer.open) {
-      loop.pause();
-      return;
-    }
+    if (!enabled || !inView || document.hidden || trailer.open)
+      return loop.pause();
     loop.play().catch((e) => {
       if (e.name !== "AbortError") {
         enabled = false;
@@ -123,6 +135,11 @@ if (!page) {
       }
     });
   }
+  motion.hidden = false;
+  motion.onclick = () => {
+    enabled = loop.paused;
+    sync();
+  };
   loop.onplaying = () => {
     loop.classList.add("visible");
     control();
@@ -131,90 +148,98 @@ if (!page) {
   loop.onerror = () => {
     loop.classList.remove("visible");
     motion.hidden = true;
-  };
-  motion.onclick = () => {
-    enabled = loop.paused;
-    sync();
+    enabled = false;
   };
   trailer.addEventListener("close", sync);
-  trailer.addEventListener("toggle", sync);
-  document
-    .querySelector(".trailer")
-    .addEventListener("click", () => loop.pause());
   reduced.addEventListener("change", () => {
     if (reduced.matches) {
-      finish();
       enabled = false;
+      loop.classList.remove("visible");
       sync();
     }
   });
   document.addEventListener("visibilitychange", sync);
-  if ("IntersectionObserver" in window)
-    new IntersectionObserver(([e]) => {
-      inView = e.isIntersecting;
+  window.addEventListener("pageshow", sync);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
       sync();
     }).observe(loop);
+  } else {
+    window.addEventListener(
+      "scroll",
+      () => {
+        const visible = loop.getBoundingClientRect().bottom > 0;
+        if (inView !== visible) {
+          inView = visible;
+          sync();
+        }
+      },
+      { passive: true },
+    );
+  }
   sync();
 }
-if (page === "world") {
-  const links = [...document.querySelectorAll(".locations a")];
-  const image = document.querySelector(".atlas img");
-  function showHold() {
-    const chosen = links.find((a) => a.hash === location.hash) || links[0];
-    for (const a of links) {
-      const selected = a === chosen;
-      a.setAttribute("aria-current", String(selected));
-      document.getElementById(a.hash.slice(1)).hidden = !selected;
-    }
-    image.src = chosen.dataset.image;
-    if (!reduced.matches)
-      image.animate(
-        [
-          { opacity: 0.4, transform: "scale(1.035)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 700, easing: "ease-out" },
-      );
-  }
-  links.forEach(
-    (a) =>
-      (a.onclick = (e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-        e.preventDefault();
-        history.pushState(null, "", a.hash);
-        showHold();
-      }),
+
+if (
+  "IntersectionObserver" in window &&
+  !reduced.matches &&
+  !location.hash &&
+  performance.getEntriesByType("navigation")[0]?.type === "navigate"
+) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.intersectionRatio >= 0.15) {
+          observer.unobserve(entry.target);
+          if (!location.hash) entry.target.classList.add("reveal");
+        }
+    },
+    { threshold: 0.15 },
   );
-  window.addEventListener("popstate", showHold);
-  showHold();
+  document.querySelectorAll("figure").forEach((el) => observer.observe(el));
+  for (const event of ["hashchange", "pagehide"])
+    window.addEventListener(event, () => observer.disconnect(), { once: true });
+  reduced.addEventListener("change", () => observer.disconnect(), {
+    once: true,
+  });
 }
+
 const search = document.querySelector("#search");
 if (search) {
-  const entries = [...document.querySelectorAll(".register a,.hub details")];
-  search.oninput = () => {
+  const entries = [
+    ...document.querySelectorAll(".register a, .questions details"),
+  ];
+  function filter() {
     let count = 0;
     const terms = search.value.toLowerCase().trim().split(/\s+/);
     for (const entry of entries) {
       const content = entry.textContent.toLowerCase().replace(/\s+/g, " ");
-      entry.hidden = !terms.every((t) => content.includes(t));
+      entry.hidden = !terms.every((term) => content.includes(term));
       if (!entry.hidden) count++;
     }
-    search.nextElementSibling.textContent = !search.value
-      ? ""
-      : count
-        ? count + " found"
-        : "No matches. Try another search.";
-  };
+    search.nextElementSibling.textContent = count
+      ? count + " of " + entries.length + " shown"
+      : "No matches. Try another search.";
+  }
+  search.oninput = filter;
+  window.addEventListener("pageshow", filter);
+  filter();
+  search.parentElement.hidden = false;
 }
 if (page === "get-started") {
-  const steps = [...document.querySelectorAll(".guide input")],
-    note = document.querySelector("#saving");
+  const steps = [...document.querySelectorAll(".guide input")];
+  const note = document.querySelector("#saving");
   const key = "chronicle-setup";
+  const temporary = "Progress is available for this visit only.";
   function update() {
     const done = steps.filter((s) => s.checked);
     document.querySelector("#progress").value = done.length;
     document.querySelector("[for=progress]").textContent =
       done.length + " of " + steps.length + " complete";
+    document
+      .querySelector(".track")
+      .style.setProperty("--fraction", done.length / steps.length);
     return done.map((s) => s.value);
   }
   try {
@@ -222,8 +247,9 @@ if (page === "get-started") {
     steps.forEach((s) => (s.checked = saved.includes(s.value)));
     note.textContent = "Your checklist is saved in this browser.";
   } catch {
-    note.textContent = "Progress is available for this visit only.";
+    note.textContent = temporary;
   }
+  document.querySelector("#completion").hidden = false;
   update();
   steps.forEach(
     (s) =>
@@ -232,13 +258,14 @@ if (page === "get-started") {
         try {
           localStorage.setItem(key, JSON.stringify(done));
         } catch {
-          note.textContent = "Progress is available for this visit only.";
+          note.textContent = temporary;
         }
       }),
   );
 }
 if (page === "community") {
   const button = document.querySelector("#copy");
+  button.hidden = false;
   button.onclick = async () => {
     try {
       await navigator.clipboard.writeText("VENGEFUL");
@@ -248,52 +275,69 @@ if (page === "community") {
     }
   };
 }
-if (page === "roadmap") {
-  const phases = [
-    [
-      "Completed",
-      "Open beta",
-      "The server is open for play and the core player community is established.",
-    ],
-    [
-      "Completed · December 2026",
-      "GM kit overhaul",
-      "Ready for players. Game Masters can create and manage sophisticated encounters, customize loot with d20 rolls and build boss fights.",
-    ],
-    [
-      "In development · January 2027",
-      "Staff menu and professions",
-      "Work includes controllable NPCs for staff, profession fixes and a full rebalancing of professions and the economy.",
-    ],
-    [
-      "Planned · Q1 and later",
-      "Community priorities",
-      "Vote in Discord polls to help choose what comes next. The scope and timing of future work are still to be determined.",
-    ],
-  ];
-  document.querySelector("#milestones").innerHTML = phases
-    .map(
-      ([status, title, copy]) =>
-        `<li><small>${status}</small><h2>${title}</h2><p>${copy}</p></li>`,
-    )
-    .join("");
+
+// Keep the previous image underneath the incoming one until it has decoded and faded in.
+function imageLoader(container, token) {
+  let request = 0;
+  return async function load(src, alt, srcset = "") {
+    const id = ++request;
+    const image = new Image();
+    image.alt = alt;
+    if (srcset) image.srcset = srcset;
+    image.src = src;
+    try {
+      await image.decode();
+    } catch {
+      if (id === request) container.textContent = "Image unavailable";
+      return;
+    }
+    if (id !== request) return;
+    const previous = container.lastElementChild;
+    container.replaceChildren(...(previous ? [previous] : []));
+    container.append(image);
+    if (!reduced.matches && image.animate) {
+      const fade = image.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: timing(token),
+        easing: "linear",
+      });
+      await fade.finished;
+    }
+    previous?.remove();
+  };
 }
-if ("IntersectionObserver" in window) {
-  const reveal = new IntersectionObserver((entries) => {
-    for (const e of entries)
-      if (e.isIntersecting) {
-        if (!reduced.matches)
-          e.target.animate(
-            [
-              { opacity: 0.5, translate: "0 14px" },
-              { opacity: 1, translate: "0 0" },
-            ],
-            { duration: 600, easing: "ease-out" },
-          );
-        reveal.unobserve(e.target);
-      }
-  });
-  document
-    .querySelectorAll("figure,.triptych,.timeline li")
-    .forEach((el) => reveal.observe(el));
+
+if (page === "world") {
+  const links = [...document.querySelectorAll(".locations a")];
+  const landscape = document.querySelector(".landscape");
+  const load = imageLoader(landscape, "landscape");
+  const fallback = links.find(
+    (a) => a.dataset.image === landscape.firstElementChild.getAttribute("src"),
+  );
+  // Fragments target full articles without JS. In the atlas, keep the selector in place.
+  const articles = links.map((a) => document.getElementById(a.hash.slice(1)));
+  articles.forEach((article) => article.removeAttribute("id"));
+  let active;
+  function showHold() {
+    const chosen = links.find((a) => a.hash === location.hash) || fallback;
+    if (active === chosen) return;
+    links.forEach((a, i) => {
+      a.setAttribute("aria-current", String(a === chosen));
+      articles[i].hidden = a !== chosen;
+    });
+    if (active || chosen !== fallback)
+      load(chosen.dataset.image, "", chosen.dataset.srcset);
+    active = chosen;
+  }
+  links.forEach(
+    (a) =>
+      (a.onclick = (e) => {
+        if (!plainClick(e)) return;
+        e.preventDefault();
+        if (a.hash !== location.hash) history.pushState(null, "", a.hash);
+        showHold();
+      }),
+  );
+  window.addEventListener("popstate", showHold);
+  window.addEventListener("hashchange", showHold);
+  showHold();
 }

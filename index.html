@@ -8,7 +8,7 @@
       name="description"
       content="Enter a persistent Skyrim multiplayer roleplay world shaped by its players. Explore the holds, discover the lore and join the open beta."
     />
-    <meta name="theme-color" content="#12110e" />
+    <meta name="theme-color" content="#0d1012" />
     <meta
       property="og:title"
       content="Vengeful Realms | Skyrim Multiplayer Roleplay"
@@ -19,25 +19,57 @@
     />
     <meta
       property="og:image"
-      content="https://vengefulrealms.com/assets/optimized/solitude-1600-587c6d90857a.webp"
+      content="https://vengefulrealms.com/assets/optimized/pine-road.webp"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://vengefulrealms.com/" />
     <link rel="icon" href="favicon.png" />
+    <link
+      rel="preload"
+      href="assets/fonts/cormorant-garamond-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="style.css" />
     <script defer src="script.js"></script>
   </head>
   <body data-page="" id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="index.html">Vengeful Realms</a
-      ><a href="get-started/index.html">Get Started</a>
+      <a class="brand" href="./"><img src="./assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a>
+      <nav aria-label="Main">
+        <a href="./" aria-current="page">Home</a>
+        <a href="./gameplay/">Gameplay</a>
+        <a href="./world/">The World</a>
+        <a href="./races/">Lore Library</a>
+        <a href="./roadmap/">Roadmap</a>
+        <a href="./gallery/">Gallery</a>
+        <a href="./resources/">Player Resources</a>
+        <a href="./community/">Community</a>
+      </nav>
+      <a class="seal" href="./get-started/">Get Started</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+        <a href="./" aria-current="page">Home</a>
+        <a href="./gameplay/">Gameplay</a>
+        <a href="./world/">The World</a>
+        <a href="./races/">Lore Library</a>
+        <a href="./roadmap/">Roadmap</a>
+        <a href="./gallery/">Gallery</a>
+        <a href="./resources/">Player Resources</a>
+        <a href="./community/">Community</a>
+      </nav>
+      </details>
     </header>
     <main id="main">
       <section class="hero">
         <img
+          width="1280"
+          height="720"
           class="env"
-          src="assets/optimized/solitude-1600-587c6d90857a.webp"
+          src="assets/optimized/pine-road.webp"
           alt=""
           fetchpriority="high"
         />
@@ -50,32 +82,55 @@
           aria-hidden="true"
           src="assets/video/hero-background.mp4"
         ></video>
-        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="title">
+        <div class="wrap title">
           <div class="rubric">Skyrim Multiplayer Roleplay</div>
-          <h1><span>Vengeful</span> <span>Realms</span></h1>
-          <div class="flourish"></div>
-          <p>Write your story in a world that remembers.</p>
+          <h1>Vengeful <span>Realms</span></h1>
+          <svg
+            class="divider"
+            viewBox="0 0 360 18"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 9h155l4-4h7l4 4h3m14 0h3l4-4h7l4 4h155M172 9l8-8 8 8-8 8z"
+            />
+          </svg>
+          <p>
+            Open a shop, join a faction or speak before the Jarl. The people you
+            meet remember your choices.
+          </p>
           <div class="actions">
-            <a class="seal" href="get-started/index.html">Enter the Realm</a
+            <a class="seal" href="get-started/">Get Started</a
             ><a
               class="trailer"
               href="https://www.youtube.com/watch?v=xEo5Vp6os1k&amp;t=2s"
-              ><span aria-hidden="true">▶</span> Watch Full Trailer</a
+              ><span aria-hidden="true">▶</span> Watch Trailer</a
             >
           </div>
         </div>
-        <div class="foot">
-          <a class="status" href="roadmap/index.html">Open Beta</a
-          ><button id="motion" aria-label="Play background video">▶</button>
+        <div class="wrap foot">
+          <a class="status" href="roadmap/">Open Beta · Roadmap →</a
+          ><button id="motion" hidden aria-label="Play background video">
+            ▶
+          </button>
         </div>
       </section>
-      <section class="paper">
+      <section class="audience">
         <div class="wrap duo">
+          <h2>A life beyond the quest line</h2>
+          <figure>
+            <img
+              width="1280"
+              height="720"
+              loading="lazy"
+              src="gallery/images/scene-red-council.jpg"
+              alt="An envoy reads a letter before the council"
+            />
+            <figcaption>An audience with the council</figcaption>
+          </figure>
           <div>
-            <small>From the chronicle</small>
-            <h2>A life beyond the quest line</h2>
-            <p class="initial">
+            <p>
               The stranger who buys your first sword might one day stand beside
               you in court. In Vengeful Realms, the people you meet remember
               your bargains, your loyalties and the promises you break.
@@ -85,59 +140,80 @@
               take a faction’s cause before the Jarl. Your character’s story
               continues in a shared, persistent Skyrim.
             </p>
-            <a class="ink" href="gameplay/index.html">Explore gameplay →</a>
+            <a class="ink" href="gameplay/">Explore gameplay →</a>
           </div>
-          <figure>
-            <img
-              loading="lazy"
-              src="gallery/images/scene-red-council.jpg"
-              alt="An envoy reads a letter before the council"
-            />
-            <figcaption>An audience with the council</figcaption>
-          </figure>
         </div>
       </section>
-      <section class="wrap places">
-        <h2>Through the holds</h2>
-        <div class="triptych">
-          <a href="world/index.html#solitude"
-            ><img
-              loading="lazy"
-              src="assets/optimized/solitude-800-ac1a90314b51.webp"
-              alt=""
-            /><span><small>Haafingar</small>Solitude</span></a
-          ><a href="world/index.html#whiterun"
-            ><img
-              loading="lazy"
-              src="assets/optimized/whiterun-800-720e25b9b6f1.webp"
-              alt=""
-            /><span><small>Whiterun Hold</small>Whiterun</span></a
-          ><a href="world/index.html#markarth"
-            ><img
-              loading="lazy"
-              src="assets/optimized/markath-800-b2f15bfb85d5.webp"
-              alt=""
-            /><span><small>The Reach</small>Markarth</span></a
-          >
+      <section class="places">
+        <div class="wrap">
+          <h2>Through the holds</h2>
+          <div class="triptych">
+            <a href="world/#solitude"
+              ><img
+                width="1600"
+                height="900"
+                loading="lazy"
+                sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+                srcset="
+                  assets/optimized/solitude-1200-b5ecad9aae86.webp 1200w,
+                  assets/optimized/solitude-1600-587c6d90857a.webp 1600w,
+                  assets/optimized/solitude-480-83626d35f769.webp   480w,
+                  assets/optimized/solitude-800-ac1a90314b51.webp   800w
+                "
+                src="assets/optimized/solitude-1600-587c6d90857a.webp"
+                alt=""
+              /><span><small>Haafingar</small>Solitude</span></a
+            ><a href="world/#whiterun"
+              ><img
+                width="1600"
+                height="900"
+                loading="lazy"
+                sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+                srcset="
+                  assets/optimized/whiterun-1200-b6b78d5e521d.webp 1200w,
+                  assets/optimized/whiterun-1600-dae2da0cde6e.webp 1600w,
+                  assets/optimized/whiterun-480-3379f7922c9b.webp   480w,
+                  assets/optimized/whiterun-800-720e25b9b6f1.webp   800w
+                "
+                src="assets/optimized/whiterun-1600-dae2da0cde6e.webp"
+                alt=""
+              /><span><small>Whiterun Hold</small>Whiterun</span></a
+            ><a href="world/#markarth"
+              ><img
+                width="1600"
+                height="900"
+                loading="lazy"
+                sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+                srcset="
+                  assets/optimized/markath-1200-bfe40403be49.webp 1200w,
+                  assets/optimized/markath-1600-ed4f0f48f4e2.webp 1600w,
+                  assets/optimized/markath-480-82a105a36700.webp   480w,
+                  assets/optimized/markath-800-b2f15bfb85d5.webp   800w
+                "
+                src="assets/optimized/markath-1600-ed4f0f48f4e2.webp"
+                alt=""
+              /><span><small>The Reach</small>Markarth</span></a
+            >
+          </div>
+          <a class="ink" href="world/">Explore the world →</a>
         </div>
       </section>
-      <section class="paper">
+      <section class="ancestry">
         <div class="wrap duo">
           <div>
-            <small>From the lore library</small>
             <h2>Races of Tamriel</h2>
             <p>
               Choose a name, explore a homeland and discover which traditions
               your character carries into Skyrim.
             </p>
-            <a class="ink" href="races/index.html">Browse all ten volumes →</a>
+            <a class="ink" href="races/">Browse all ten volumes →</a>
           </div>
           <div class="register">
-            <a href="races/books/nord_race_book.html"
+            <a href="races/books/nord_race_book.html?view=book"
               ><b>I</b>Nord<span>Read →</span></a
-            ><a href="races/books/dunmer_race_book.html"
+            ><a href="races/books/dunmer_race_book.html?view=book"
               ><b>II</b>Dunmer<span>Read →</span></a
-            ><a href="races/books/imperial_race_book.html"
+            ><a href="races/books/imperial_race_book.html?view=book"
               ><b>III</b>Imperial<span>Read →</span></a
             >
           </div>
@@ -145,32 +221,30 @@
       </section>
       <section class="end">
         <img
+          width="1280"
+          height="720"
           loading="lazy"
           class="env"
-          src="assets/optimized/whiterun-1600-dae2da0cde6e.webp"
+          src="gallery/images/scene-throne-guard.jpg"
           alt=""
         />
-        <h2>Take your place in the story</h2>
+        <h2>Meet the players</h2>
+        <p>
+          Find your first roleplay partners and hear about upcoming Story Team
+          events.
+        </p>
         <div class="actions">
-          <a href="community/index.html">Meet the community</a
+          <a class="ink" href="community/#events">Community &amp; events</a
           ><a class="seal" href="https://discord.gg/d9Ntg77WRs">Join Discord</a>
         </div>
       </section>
-      <div id="entrance" hidden>
-        <img
-          src="assets/optimized/vengeful-logo-full-480-ed77c2f8493b.webp"
-          alt=""
-        />
-        <div class="flourish"></div>
-        <button>Skip intro</button>
-      </div>
     </main>
     <dialog id="trailer" aria-label="Official trailer">
       <video
         controls
         playsinline
         preload="none"
-        src="assets/video/VengefulRealms.mp4"
+        data-src="assets/video/VengefulRealms.mp4"
       ></video>
       <div class="bar">
         <a href="https://www.youtube.com/watch?v=xEo5Vp6os1k&amp;t=2s"
@@ -178,5 +252,29 @@
         ><button data-close aria-label="Close trailer">×</button>
       </div>
     </dialog>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <div><a class="brand" href="./"><img src="./assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a><strong>Vengeful Realms</strong></div>
+          <div><strong>The chronicle</strong>
+            <a href="./gameplay/">Gameplay</a>
+            <a href="./world/">The World</a>
+            <a href="./races/">Lore Library</a>
+            <a href="./roadmap/">Roadmap</a></div>
+          <div><strong>Player guide</strong>
+            <a href="./get-started/">Get Started</a>
+            <a href="./resources/">Player Resources</a>
+            <a href="https://mrvexer.github.io/PlayerRules/">Player rules</a>
+            <a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div>
+          <div><strong>Community</strong>
+            <a href="./community/">Community</a>
+            <a href="./gallery/">Gallery</a>
+            <a href="https://discord.gg/d9Ntg77WRs">Discord</a>
+            <a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div>
+        </div>
+        <a href="./community/#partners">Official partner · ExitLag · Code VENGEFUL</a>
+        <p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

@@ -8,7 +8,7 @@
       name="description"
       content="Join the Discord community, meet the Story Team and support Vengeful Realms."
     />
-    <meta name="theme-color" content="#12110e" />
+    <meta name="theme-color" content="#0d1012" />
     <meta property="og:title" content="Community | Vengeful Realms" />
     <meta
       property="og:description"
@@ -21,52 +21,79 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://vengefulrealms.com/community/" />
     <link rel="icon" href="../favicon.png" />
+    <link
+      rel="preload"
+      href="../assets/fonts/cinzel-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="../style.css" />
     <script defer src="../script.js"></script>
   </head>
   <body data-page="community" id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="../index.html">Vengeful Realms</a
-      ><a href="../get-started/index.html">Get Started</a>
+      <a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/" aria-current="page">Community</a>
+      </nav>
+      <a class="seal" href="../get-started/">Get Started</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/" aria-current="page">Community</a>
+      </nav>
+      </details>
     </header>
     <main id="main">
       <section class="cover">
         <img
+          width="1280"
+          height="720"
           class="env"
           src="../gallery/images/scene-red-council.jpg"
           fetchpriority="high"
           alt=""
         />
         <div class="wrap">
-          <a class="crumb" href="../index.html">Home</a>
           <h1>Community</h1>
-          <p>
-            Bring a story to the table. Meet your fellow players, find scenes
-            and help shape the future of the realm.
-          </p>
+          <p>Meet other players on Discord and find people to roleplay with.</p>
           <div class="actions">
             <a class="seal" href="https://discord.gg/d9Ntg77WRs"
               >Join Discord ↗</a
-            ><a href="https://www.patreon.com/cw/VengefulRealmsRP/membership"
-              >Support on Patreon ↗</a
-            >
+            ><a href="#events">Story Team events ↓</a>
           </div>
         </div>
       </section>
-      <section class="paper">
+      <section class="story" id="events">
         <div class="wrap duo">
           <figure>
             <img
+              width="1280"
+              height="720"
               loading="lazy"
               src="../gallery/images/scene-jarl-audience.jpg"
               alt="An audience beside the fire at the Jarl’s throne"
             />
           </figure>
           <div>
-            <small>Story Team</small>
-            <h2>The people behind the scenes</h2>
-            <p class="initial">
+            <h2>The Story Team</h2>
+            <p>
               Our Game Masters help players develop their stories, stage
               encounters and prepare boss fights. Watch Discord for
               announcements and think about why your character would be there.
@@ -76,11 +103,18 @@
               about the last delivery. What the merchant chooses to reveal can
               change both their stories.
             </p>
-            <a class="ink" href="../gallery/index.html"
-              >Scenes from the realm →</a
-            >
+            <a class="ink" href="../gallery/">Scenes from the realm →</a>
           </div>
         </div>
+      </section>
+      <section class="wrap support">
+        <h2>Support Vengeful Realms</h2>
+        <p>Patrons receive early previews of development updates.</p>
+        <a
+          class="ink"
+          href="https://www.patreon.com/cw/VengefulRealmsRP/membership"
+          >Support on Patreon ↗</a
+        >
       </section>
       <section class="wrap duo" id="partners">
         <div>
@@ -98,17 +132,44 @@
         </div>
         <div>
           <img
+            width="320"
+            height="98"
             loading="lazy"
             src="../assets/optimized/exitlag-logo-320-773cd151bf84.webp"
             alt="ExitLag"
           />
           <div class="actions">
             <strong>VENGEFUL</strong
-            ><button class="seal" id="copy" aria-live="polite">Copy code</button
+            ><button class="seal" id="copy" hidden aria-live="polite">
+              Copy code</button
             ><a href="https://www.exitlag.com/">Visit ExitLag ↗</a>
           </div>
         </div>
       </section>
     </main>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <div><a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a><strong>Vengeful Realms</strong></div>
+          <div><strong>The chronicle</strong>
+            <a href="../gameplay/">Gameplay</a>
+            <a href="../world/">The World</a>
+            <a href="../races/">Lore Library</a>
+            <a href="../roadmap/">Roadmap</a></div>
+          <div><strong>Player guide</strong>
+            <a href="../get-started/">Get Started</a>
+            <a href="../resources/">Player Resources</a>
+            <a href="https://mrvexer.github.io/PlayerRules/">Player rules</a>
+            <a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div>
+          <div><strong>Community</strong>
+            <a href="../community/" aria-current="page">Community</a>
+            <a href="../gallery/">Gallery</a>
+            <a href="https://discord.gg/d9Ntg77WRs">Discord</a>
+            <a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div>
+        </div>
+        <a href="../community/#partners">Official partner · ExitLag · Code VENGEFUL</a>
+        <p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

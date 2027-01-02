@@ -1,0 +1,48 @@
+@font-face {
+  font-family: "Marcellus SC";
+  font-weight: 400;
+  src: url(marcellus-sc-latin-400-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 400;
+  src: url(barlow-condensed-latin-400-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 500;
+  src: url(barlow-condensed-latin-500-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 600;
+  src: url(barlow-condensed-latin-600-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 600;
+  src: url(cormorant-garamond-latin-600-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  font-weight: 500;
+  src: url(cinzel-latin-500-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "VR Almendra";
+  font-weight: 400;
+  src: url(almendra-latin-400-normal.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "VR Spectral";
+  font-weight: 400;
+  src: url(spectral-latin-400-normal.woff2) format("woff2");
+  font-display: swap;
+}

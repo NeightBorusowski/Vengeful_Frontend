@@ -1,18 +1,27 @@
 # Vengeful Realms — The Tamrielic Chronicle
 
-This is a static site. Serve the repository root with directory indexes enabled and Git LFS videos checked out. There is no compilation step or package installation. Use HTTPS for clipboard support.
+Serve the repository root with directory indexes enabled and Git LFS media checked out. Use HTTPS for clipboard support. The delivered HTML, CSS and JavaScript run directly on a static host. No build or package installation is required.
 
 ## Editing the chronicle
 
-- The homepage and eight section directories each contain a standalone HTML document. Shared navigation, footer, legacy homepage fragment handling and interactions live in `script.js`. Each page identifies itself with `data-page`.
-- Edit development information in the `phases` array in `script.js`. Each entry holds the published status, title and details. The final release date remains undetermined.
-- The world selector uses fragment links, hold descriptions and existing screenshots in `world/index.html`. The gallery links compressed previews to full-resolution originals.
-- The ten documents under `races/books/` retain their original sheet data. The default reading edition uses those sheets for contents and progress. Append `?view=book` to access the animated edition.
-- `style.css` defines the palette, spacing and type hierarchy. Cinzel Decorative is reserved for display headings, Cinzel for labels, Cormorant Garamond for editorial type and Source Sans 3 for body copy. Local font licenses are in `assets/fonts/`.
-- The opening sequence runs once per browser session. Skip it with the button or a keystroke. Reduced motion disables the sequence and automatic video playback. The optional setup checklist stores only completed step IDs in local storage.
+- Edit the homepage and eight section documents in place. Keep their directory URLs and body `data-page` values. Update shared navigation, footer and disclaimer in `sync-layout.mjs`, then run `node sync-layout.mjs` from the repository root. Include the regenerated HTML in the same change. This optional authoring command also updates the ten volumes.
+- Each file in `races/books/` contains one book. Keep one `.page-text` per leaf face. Bare links and `?view=book` open the same book. Legacy `?view=read` URLs are normalized in place. Previous and Next, arrows, Page Up and Page Down, and A and D turn pages. Escape or L returns to the library. Long pages can be scrolled within the book.
+- Edit milestones and their written statuses in `roadmap/index.html`. The full release date remains undetermined. Keep the six location fragments, descriptions and image sets together in `world/index.html`. Gallery links point to the originals, with compressed previews inside each link.
+- Shared design tokens and motion timings live in `style.css`. The global --vr-* settings select Cormorant Garamond for the hero, Cinzel for headings, Almendra for navigation and Spectral for prose. Book interiors use separate font declarations. Ship the local WOFF2 files, font registrations and licenses in `assets/fonts/`, along with the optimized WebPs and reader styles.
+- The pine-road poster comes from the opening frame of hero-background.mp4. The hall, hearth, watchtower, solitude-road and harbour stills come from the official trailer at 110, 126, 68, 26 and 54 seconds.
 
-## Verification
+## Progressive enhancement
 
-Check each navigation link at 390, 768, 1440 and 1920 CSS pixels. Use a fresh tab to check the opening and skip behavior. Repeat with reduced motion. Check the full trailer, all gallery images and arrow keys, world selector, filters, checklist after reload, partner code and both book views.
+The poster, invitation and actions are immediately available on every visit. The muted loop pauses offscreen, in a hidden tab and during trailer playback. Manual pause persists through those changes. Reduced motion disables autoplay and decorative movement. The full trailer receives its source only on activation.
 
-The local Chrome checks do not establish cross-browser compatibility or formal accessibility conformance. At review time the Discord invite and player rules responded, but the launcher API timed out. Its original download URL is preserved. Verify availability from the deployment network before release.
+Without JavaScript, the native menu, footer, checklist instructions, FAQ disclosures, location articles, original image links, YouTube destination and horizontally snapping book pages remain available. Search, saved progress and animated page controls appear after initialization. The setup checklist stores completed step IDs under `chronicle-setup`. Blocked storage leaves the current visit usable. Legacy homepage fragment redirects require JavaScript.
+
+## Local verification — 2 January 2027
+
+- Checked all nine destinations and the Nord book at 320, 390, 720, 768, 844, 1024, 1440 and 1920 CSS px in headless Chrome, Firefox and Playwright WebKit on Windows. No document overflow detected. Captured desktop and mobile screenshots in Chrome.
+- Exercised all ten books with single and double pages, including previous and next, legacy URL normalization and return to the library. All 290 paragraphs and list items matched the source sheets after whitespace normalization.
+- Tested keyboard navigation, emulated touch, reduced motion, manual pause, trailer, gallery originals, atlas history and delayed images, both searches, checklist reload, partner copy, old homepage fragments, disabled scripts and blocked storage. Checked rapid page changes after replacing snapshot transitions with an incoming-only fade.
+- Checked internal links, JS syntax and Git whitespace. There are no package build, lint or test commands.
+- The launcher and rules returned 206 to range requests. Discord, Patreon and YouTube returned 200. ExitLag returned 403 and needs verification in an interactive browser on the deployment network.
+
+These local checks do not establish production performance or accessibility conformance. Real Safari, physical touch devices, native browser zoom and the full launcher installation remain unverified.

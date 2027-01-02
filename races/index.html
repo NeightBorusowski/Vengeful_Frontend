@@ -8,7 +8,7 @@
       name="description"
       content="Search ten complete Races of Tamriel volumes for history, naming traditions, religion and customs."
     />
-    <meta name="theme-color" content="#12110e" />
+    <meta name="theme-color" content="#0d1012" />
     <meta property="og:title" content="Lore Library | Vengeful Realms" />
     <meta
       property="og:description"
@@ -21,53 +21,110 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://vengefulrealms.com/races/" />
     <link rel="icon" href="../favicon.png" />
+    <link
+      rel="preload"
+      href="../assets/fonts/cinzel-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="../style.css" />
     <script defer src="../script.js"></script>
   </head>
   <body data-page="races" id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="../index.html">Vengeful Realms</a
-      ><a href="../get-started/index.html">Get Started</a>
+      <a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/" aria-current="page">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      <a class="seal" href="../get-started/">Get Started</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/" aria-current="page">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      </details>
     </header>
     <main id="main">
       <section class="library">
         <div class="wrap">
-          <small>The royal archives</small>
-          <h1>Lore Library</h1>
-          <p>Races of Tamriel &nbsp; / &nbsp; Ten volumes</p>
-          <label for="search">Find a people or homeland</label
-          ><input
-            type="search"
-            id="search"
-            placeholder="Search the collection"
-          />
-          <div role="status"></div>
+          <div class="catalogue">
+            <h1>Lore Library</h1>
+            <p>Races of Tamriel in ten volumes</p>
+            <div hidden>
+              <label for="search">Find a people or homeland</label
+              ><input
+                type="search"
+                id="search"
+                placeholder="Search the collection"
+              />
+              <div role="status"></div>
+            </div>
+          </div>
           <div class="register">
-            <a href="../races/books/nord_race_book.html"
-              ><b>I</b>Nord<span>Skyrim</span></a
-            ><a href="../races/books/dunmer_race_book.html"
-              ><b>II</b>Dunmer<span>Morrowind</span></a
-            ><a href="../races/books/imperial_race_book.html"
-              ><b>III</b>Imperial<span>Cyrodiil</span></a
-            ><a href="../races/books/breton_race_book.html"
-              ><b>IV</b>Breton<span>High Rock</span></a
-            ><a href="../races/books/redguard_race_book.html"
-              ><b>V</b>Redguard<span>Hammerfell</span></a
-            ><a href="../races/books/altmer_race_book.html"
-              ><b>VI</b>Altmer<span>Summerset</span></a
-            ><a href="../races/books/bosmer_race_book.html"
-              ><b>VII</b>Bosmer<span>Valenwood</span></a
-            ><a href="../races/books/orsimer_race_book.html"
-              ><b>VIII</b>Orsimer<span>Orsinium</span></a
-            ><a href="../races/books/khajiit_race_book.html"
-              ><b>IX</b>Khajiit<span>Elsweyr</span></a
-            ><a href="../races/books/argonian_race_book.html"
-              ><b>X</b>Argonian<span>Black Marsh</span></a
+            <a href="../races/books/nord_race_book.html?view=book"
+              ><b>I</b>Nord<span>Skyrim</span><em>Read →</em></a
+            ><a href="../races/books/dunmer_race_book.html?view=book"
+              ><b>II</b>Dunmer<span>Morrowind</span><em>Read →</em></a
+            ><a href="../races/books/imperial_race_book.html?view=book"
+              ><b>III</b>Imperial<span>Cyrodiil</span><em>Read →</em></a
+            ><a href="../races/books/breton_race_book.html?view=book"
+              ><b>IV</b>Breton<span>High Rock</span><em>Read →</em></a
+            ><a href="../races/books/redguard_race_book.html?view=book"
+              ><b>V</b>Redguard<span>Hammerfell</span><em>Read →</em></a
+            ><a href="../races/books/altmer_race_book.html?view=book"
+              ><b>VI</b>Altmer<span>Summerset</span><em>Read →</em></a
+            ><a href="../races/books/bosmer_race_book.html?view=book"
+              ><b>VII</b>Bosmer<span>Valenwood</span><em>Read →</em></a
+            ><a href="../races/books/orsimer_race_book.html?view=book"
+              ><b>VIII</b>Orsimer<span>Orsinium</span><em>Read →</em></a
+            ><a href="../races/books/khajiit_race_book.html?view=book"
+              ><b>IX</b>Khajiit<span>Elsweyr</span><em>Read →</em></a
+            ><a href="../races/books/argonian_race_book.html?view=book"
+              ><b>X</b>Argonian<span>Black Marsh</span><em>Read →</em></a
             >
           </div>
         </div>
       </section>
     </main>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <div><a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a><strong>Vengeful Realms</strong></div>
+          <div><strong>The chronicle</strong>
+            <a href="../gameplay/">Gameplay</a>
+            <a href="../world/">The World</a>
+            <a href="../races/" aria-current="page">Lore Library</a>
+            <a href="../roadmap/">Roadmap</a></div>
+          <div><strong>Player guide</strong>
+            <a href="../get-started/">Get Started</a>
+            <a href="../resources/">Player Resources</a>
+            <a href="https://mrvexer.github.io/PlayerRules/">Player rules</a>
+            <a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div>
+          <div><strong>Community</strong>
+            <a href="../community/">Community</a>
+            <a href="../gallery/">Gallery</a>
+            <a href="https://discord.gg/d9Ntg77WRs">Discord</a>
+            <a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div>
+        </div>
+        <a href="../community/#partners">Official partner · ExitLag · Code VENGEFUL</a>
+        <p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>

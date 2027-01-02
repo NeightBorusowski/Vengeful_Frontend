@@ -1,43 +1,32 @@
-﻿const viewer = document.querySelector("#viewer"),
-  picture = viewer.querySelector("img"),
-  shots = [...document.querySelectorAll(".shots a")];
+const viewer = document.querySelector("#viewer");
+const frame = viewer.querySelector(".frame");
+const shots = [...document.querySelectorAll(".shots a")];
+const openViewer = setupDialog(viewer);
+const loadPhoto = imageLoader(frame, "photo");
 let index = 0;
 function show(i) {
   index = (i + shots.length) % shots.length;
   const shot = shots[index];
-  picture.src = shot.href;
-  picture.alt = shot.querySelector("img").alt;
+  const caption = shot.querySelector("img").alt;
   viewer.querySelector("span").textContent =
-    index + 1 + " / " + shots.length + " · " + picture.alt;
+    index + 1 + " / " + shots.length + " · " + caption;
+  viewer.querySelector("a").href = shot.href;
+  loadPhoto(shot.href, caption);
 }
 shots.forEach(
   (shot, i) =>
     (shot.onclick = (e) => {
-      if (!viewer.showModal) return;
-      e.preventDefault();
-      show(i);
-      viewer.showModal();
+      if (openViewer(e)) {
+        const preview = shot.querySelector("img").cloneNode();
+        preview.loading = "eager";
+        frame.replaceChildren(preview);
+        show(i);
+      }
     }),
 );
-const [prev, next, exit] = viewer.querySelectorAll("button");
+const [prev, next] = viewer.querySelectorAll("button");
 prev.onclick = () => show(index - 1);
 next.onclick = () => show(index + 1);
-function dismiss() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    viewer.close();
-    return;
-  }
-  const fade = viewer.animate([{ opacity: 1 }, { opacity: 0 }], 150);
-  fade.onfinish = () => viewer.close();
-}
-exit.onclick = dismiss;
-viewer.oncancel = (event) => {
-  event.preventDefault();
-  dismiss();
-};
-viewer.onclick = (e) => {
-  if (e.target === viewer) dismiss();
-};
 viewer.onkeydown = (e) => {
   if (e.key === "ArrowLeft") prev.click();
   if (e.key === "ArrowRight") next.click();

@@ -8,7 +8,7 @@
       name="description"
       content="Explore the official Vengeful Realms trailer, community screenshots and landscapes of Skyrim."
     />
-    <meta name="theme-color" content="#12110e" />
+    <meta name="theme-color" content="#0d1012" />
     <meta property="og:title" content="Gallery | Vengeful Realms" />
     <meta
       property="og:description"
@@ -21,36 +21,64 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://vengefulrealms.com/gallery/" />
     <link rel="icon" href="../favicon.png" />
+    <link
+      rel="preload"
+      href="../assets/fonts/cinzel-latin-500-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="../style.css" />
     <link rel="stylesheet" href="../gallery/style.css" />
-    <script defer src="../gallery/script.js"></script>
     <script defer src="../script.js"></script>
+    <script defer src="../gallery/script.js"></script>
   </head>
   <body data-page="gallery" id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="../index.html">Vengeful Realms</a
-      ><a href="../get-started/index.html">Get Started</a>
+      <a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a>
+      <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/" aria-current="page">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      <a class="seal" href="../get-started/">Get Started</a>
+      <details id="menu">
+        <summary>Menu</summary>
+        <nav aria-label="Main">
+        <a href="../">Home</a>
+        <a href="../gameplay/">Gameplay</a>
+        <a href="../world/">The World</a>
+        <a href="../races/">Lore Library</a>
+        <a href="../roadmap/">Roadmap</a>
+        <a href="../gallery/" aria-current="page">Gallery</a>
+        <a href="../resources/">Player Resources</a>
+        <a href="../community/">Community</a>
+      </nav>
+      </details>
     </header>
     <main id="main">
       <section class="cover">
         <img
+          width="1280"
+          height="720"
           class="env"
           src="../gallery/images/scene-custody.jpg"
           fetchpriority="high"
           alt=""
         />
         <div class="wrap">
-          <a class="crumb" href="../index.html">Home</a>
           <h1>Gallery</h1>
-          <p>
-            Scenes from the realm, from the quiet of the northern coast to the
-            heart of the Jarl’s court.
-          </p>
+          <p>Player encounters and landscapes from across Skyrim.</p>
           <a
             class="trailer"
             href="https://www.youtube.com/watch?v=xEo5Vp6os1k&amp;t=2s"
-            ><span aria-hidden="true">▶</span> Watch Full Trailer</a
+            ><span aria-hidden="true">▶</span> Watch Trailer</a
           >
         </div>
       </section>
@@ -59,70 +87,154 @@
         <div class="shots">
           <a href="../gallery/images/scene-red-council.png"
             ><img
+              width="1280"
+              height="720"
               loading="lazy"
               src="../gallery/images/scene-red-council.jpg"
-              alt="An envoy reads a letter before the council" /></a
+              alt="An envoy reads a letter before the council"
+            /><span aria-hidden="true"
+              >An envoy reads a letter before the council</span
+            ></a
           ><a href="../gallery/images/scene-blue-watch.png"
             ><img
+              width="1280"
+              height="720"
               loading="lazy"
               src="../gallery/images/scene-blue-watch.jpg"
-              alt="Guards face off with shields raised" /></a
+              alt="Guards face off with shields raised"
+            /><span aria-hidden="true"
+              >Guards face off with shields raised</span
+            ></a
           ><a href="../gallery/images/scene-throne-guard.png"
             ><img
+              width="1280"
+              height="720"
               loading="lazy"
               src="../gallery/images/scene-throne-guard.jpg"
-              alt="The throne guard beneath the banners" /></a
+              alt="The throne guard beneath the banners"
+            /><span aria-hidden="true"
+              >The throne guard beneath the banners</span
+            ></a
           ><a href="../gallery/images/scene-jarl-audience.png"
             ><img
+              width="1280"
+              height="720"
               loading="lazy"
               src="../gallery/images/scene-jarl-audience.jpg"
-              alt="An audience beside the fire at the Jarl’s throne" /></a
+              alt="An audience beside the fire at the Jarl’s throne"
+            /><span aria-hidden="true"
+              >An audience beside the fire at the Jarl’s throne</span
+            ></a
           ><a href="../gallery/images/scene-interrogation.png"
             ><img
+              width="1280"
+              height="720"
               loading="lazy"
               src="../gallery/images/scene-interrogation.jpg"
-              alt="Lightning arcs through a wooden chamber" /></a
+              alt="Lightning arcs through a wooden chamber"
+            /><span aria-hidden="true"
+              >Lightning arcs through a wooden chamber</span
+            ></a
           ><a href="../gallery/images/scene-custody.png"
             ><img
+              width="1280"
+              height="720"
               loading="lazy"
               src="../gallery/images/scene-custody.jpg"
               alt="A prisoner surrounded by guards on a mountain road"
-          /></a>
+            /><span aria-hidden="true"
+              >A prisoner surrounded by guards on a mountain road</span
+            ></a
+          >
         </div>
         <h2>Landscapes of Skyrim</h2>
         <div class="shots">
           <a href="../assets/images/solitude.jpg"
             ><img
+              width="800"
+              height="450"
+              sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+              srcset="
+                ../assets/optimized/solitude-1200-b5ecad9aae86.webp 1200w,
+                ../assets/optimized/solitude-1600-587c6d90857a.webp 1600w,
+                ../assets/optimized/solitude-480-83626d35f769.webp   480w,
+                ../assets/optimized/solitude-800-ac1a90314b51.webp   800w
+              "
               src="../assets/optimized/solitude-800-ac1a90314b51.webp"
               loading="lazy"
               alt="Solitude, Haafingar"
             /><span>Solitude</span></a
           ><a href="../assets/images/whiterun.jpg"
             ><img
+              width="800"
+              height="450"
+              sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+              srcset="
+                ../assets/optimized/whiterun-1200-b6b78d5e521d.webp 1200w,
+                ../assets/optimized/whiterun-1600-dae2da0cde6e.webp 1600w,
+                ../assets/optimized/whiterun-480-3379f7922c9b.webp   480w,
+                ../assets/optimized/whiterun-800-720e25b9b6f1.webp   800w
+              "
               src="../assets/optimized/whiterun-800-720e25b9b6f1.webp"
               loading="lazy"
               alt="Whiterun, Whiterun Hold"
             /><span>Whiterun</span></a
           ><a href="../assets/images/markath.jpg"
             ><img
+              width="800"
+              height="450"
+              sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+              srcset="
+                ../assets/optimized/markath-1200-bfe40403be49.webp 1200w,
+                ../assets/optimized/markath-1600-ed4f0f48f4e2.webp 1600w,
+                ../assets/optimized/markath-480-82a105a36700.webp   480w,
+                ../assets/optimized/markath-800-b2f15bfb85d5.webp   800w
+              "
               src="../assets/optimized/markath-800-b2f15bfb85d5.webp"
               loading="lazy"
               alt="Markarth, The Reach"
             /><span>Markarth</span></a
           ><a href="../assets/images/dawnstar.jpg"
             ><img
+              width="800"
+              height="450"
+              sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+              srcset="
+                ../assets/optimized/dawnstar-1200-7186269f7fb7.webp 1200w,
+                ../assets/optimized/dawnstar-1600-e913b4d2e1bd.webp 1600w,
+                ../assets/optimized/dawnstar-480-31e283e39754.webp   480w,
+                ../assets/optimized/dawnstar-800-b4aed6e2bdd6.webp   800w
+              "
               src="../assets/optimized/dawnstar-800-b4aed6e2bdd6.webp"
               loading="lazy"
               alt="Dawnstar, The Pale"
             /><span>Dawnstar</span></a
           ><a href="../assets/images/morthal.jpg"
             ><img
+              width="800"
+              height="450"
+              sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+              srcset="
+                ../assets/optimized/morthal-1200-369d0566d793.webp 1200w,
+                ../assets/optimized/morthal-1600-df9d37b7f149.webp 1600w,
+                ../assets/optimized/morthal-480-94682871ab5a.webp   480w,
+                ../assets/optimized/morthal-800-3cc0d12010ab.webp   800w
+              "
               src="../assets/optimized/morthal-800-3cc0d12010ab.webp"
               loading="lazy"
               alt="Morthal, Hjaalmarch"
             /><span>Morthal</span></a
           ><a href="../assets/images/winterhold.jpg"
             ><img
+              width="800"
+              height="450"
+              sizes="(max-width:900px) 100vw, (max-width:1440px) 60vw, 880px"
+              srcset="
+                ../assets/optimized/winterhold-1200-d29bcf0b5875.webp 1200w,
+                ../assets/optimized/winterhold-1600-a5e997e7bc94.webp 1600w,
+                ../assets/optimized/winterhold-480-9420a4b37da1.webp   480w,
+                ../assets/optimized/winterhold-800-6894b12b0da5.webp   800w
+              "
               src="../assets/optimized/winterhold-800-6894b12b0da5.webp"
               loading="lazy"
               alt="Winterhold, Winterhold"
@@ -131,12 +243,13 @@
         </div>
       </section>
       <dialog id="viewer" aria-label="Image viewer">
-        <img alt="" />
+        <div class="frame"></div>
         <div class="bar">
           <button aria-label="Previous image">←</button
           ><span aria-live="polite"></span
           ><button aria-label="Next image">→</button
-          ><button aria-label="Close viewer">×</button>
+          ><a href="#" aria-label="Open original image">Original ↗</a
+          ><button data-close aria-label="Close viewer">×</button>
         </div>
       </dialog>
     </main>
@@ -145,7 +258,7 @@
         controls
         playsinline
         preload="none"
-        src="../assets/video/VengefulRealms.mp4"
+        data-src="../assets/video/VengefulRealms.mp4"
       ></video>
       <div class="bar">
         <a href="https://www.youtube.com/watch?v=xEo5Vp6os1k&amp;t=2s"
@@ -153,5 +266,29 @@
         ><button data-close aria-label="Close trailer">×</button>
       </div>
     </dialog>
+    <footer>
+      <div class="wrap">
+        <div class="columns">
+          <div><a class="brand" href="../"><img src="../assets/optimized/vengeful-logo-mark-108-e4f258badde7.webp" width="65" height="65" alt="Vengeful Realms home"></a><strong>Vengeful Realms</strong></div>
+          <div><strong>The chronicle</strong>
+            <a href="../gameplay/">Gameplay</a>
+            <a href="../world/">The World</a>
+            <a href="../races/">Lore Library</a>
+            <a href="../roadmap/">Roadmap</a></div>
+          <div><strong>Player guide</strong>
+            <a href="../get-started/">Get Started</a>
+            <a href="../resources/">Player Resources</a>
+            <a href="https://mrvexer.github.io/PlayerRules/">Player rules</a>
+            <a href="https://api.vengefulrealms.com/api/launcher/download?source=website">Windows launcher</a></div>
+          <div><strong>Community</strong>
+            <a href="../community/">Community</a>
+            <a href="../gallery/" aria-current="page">Gallery</a>
+            <a href="https://discord.gg/d9Ntg77WRs">Discord</a>
+            <a href="https://www.patreon.com/cw/VengefulRealmsRP/membership">Patreon</a></div>
+        </div>
+        <a href="../community/#partners">Official partner · ExitLag · Code VENGEFUL</a>
+        <p>Vengeful Realms is a community roleplay project and is not affiliated with Bethesda Softworks or ZeniMax Media. © 2026 Vengeful Realms. All rights reserved.</p>
+      </div>
+    </footer>
   </body>
 </html>
